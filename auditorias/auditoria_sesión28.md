@@ -217,7 +217,7 @@ Caso                               esperado:              obtenido:             
 [ 6] 10 / 0 (no plegar)                 esperado: _t0 = 10 / 0 obtenido: _t0 = 10 / 0 OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion28.md
+TODO EN VERDE. 
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
