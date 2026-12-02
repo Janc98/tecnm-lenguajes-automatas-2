@@ -2,15 +2,15 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Optimización: Constant Folding  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** Jose Alfredo Nahuat Canul
-**Matrícula:** 24531399
+**Estudiante:** Jose Alfredo Nahuat Canul 
+**Matrícula:** 24531399  
 **Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)  
 
 ---
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Plegado y simplificación de constantes  
-*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar la función manualmente, identifiqué que debía comprobar que los operandos fueran números enteros completos antes de realizar las operaciones. También tuve que considerar que las variables no debían modificarse cuando no fuera posible calcular el resultado. Una dificultad fue utilizar funciones como strtol para convertir las cadenas y snprintf para guardar el resultado sin exceder la capacidad del arreglo. Además, tuve que controlar la división entre cero para evitar errores durante la ejecución.*
+*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar la implementación manual encontré algunas dificultades para identificar correctamente cuándo los operandos eran números enteros y cuándo eran variables. También tuve que considerar que las operaciones solamente se deben simplificar cuando los valores son constantes y que no se debe realizar una división entre cero. Otra dificultad fue manejar las cadenas de caracteres y evitar errores al convertir los números, además de respetar el tamaño del arreglo de destino para no provocar accesos fuera de los límites de memoria.*
 > 
 
 ---
@@ -27,41 +27,54 @@
 
 ### 2.2 Prompt Estructurado
 ```text
-[**Contexto:** Estoy trabajando en la materia Lenguajes y Autómatas II y necesito implementar una optimización local llamada Constant Folding en lenguaje C.
+[Contexto:
+Estoy trabajando en la materia Lenguajes y Autómatas II,
+en la sesión 28, cuyo tema es la optimización mediante
+plegado de constantes (Constant Folding).
 
-**Rol:** Actúa como un ingeniero de software especializado en compiladores y programación en C.
+Rol:
+Actúa como un ingeniero de software especializado en
+lenguaje C y desarrollo de compiladores.
 
-**Especificación:**
-Desarrolla una función llamada `plegar()` con la siguiente firma exacta:
-
-```c
-void plegar(char *dst, int cap, const char *res,
-            const char *op, const char *a, const char *b);
-```
+Especificación:
+Desarrolla una función llamada plegar() que reciba el
+resultado, el operador y dos operandos de una instrucción TAC.
 
 La función debe cumplir los siguientes requisitos:
 
-1. Identificar si los dos operandos son números enteros completos.
-2. Calcular operaciones de suma, resta, multiplicación y división cuando ambos operandos sean constantes.
+1. Identificar si los dos operandos son números enteros.
+2. Realizar operaciones de suma, resta, multiplicación y división
+   cuando ambos operandos sean constantes.
 3. Aplicar las identidades algebraicas:
-   - x + 0 = x
-   - x * 1 = x
-   - x * 0 = 0
-4. Si los operandos contienen variables, conservar la operación original cuando no exista una identidad aplicable.
-5. No realizar divisiones entre cero.
+   x + 0 = x
+   x * 1 = x
+   x * 0 = 0
+4. Si los operandos contienen variables, conservar la operación.
+5. Si existe una división entre cero, conservar la instrucción
+   original sin provocar una excepción.
 6. Evitar desbordamientos de enteros.
-7. Utilizar `snprintf` para controlar la escritura en el destino.
-8. Validar los parámetros de entrada.
-9. Incluir las bibliotecas estándar necesarias.
-10. No incluir `main()`, porque el programa será probado mediante un harness externo.
+7. Respetar el tamaño del búfer de destino.
+8. No incluir la función main(), porque será proporcionada
+   por el programa de pruebas.
 
-**Output:** Entrega únicamente el código modular en C, compatible con `-std=c11 -Wall -Wextra -Werror`, y explica brevemente su complejidad temporal y espacial.]
+Output:
+Entrega código modular en lenguaje C, compatible con GCC,
+utilizando bibliotecas estándar, sin advertencias con
+-Wall -Wextra -Werror.
+
+Respeta exactamente la siguiente firma:
+
+void plegar(char *dst, int cap, const char *res,
+            const char *op, const char *a, const char *b);
+
+Explica brevemente la complejidad temporal y espacial.]
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
+
 #include "api_sesion28.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -90,7 +103,7 @@ static int convertir_entero(const char *texto, int *valor) {
     return 1;
 }
 
-/* Conserva la instruccion TAC original */
+/* Conserva la instrucción TAC original */
 static void conservar(char *dst, int cap, const char *res,
                       const char *op, const char *a, const char *b) {
     snprintf(dst, (size_t)cap, "%s = %s %s %s",
@@ -99,6 +112,7 @@ static void conservar(char *dst, int cap, const char *res,
 
 void plegar(char *dst, int cap, const char *res,
             const char *op, const char *a, const char *b) {
+
     int x = 0, y = 0;
     int constante_x, constante_y;
     long long valor = 0;
@@ -142,13 +156,13 @@ void plegar(char *dst, int cap, const char *res,
         }
     }
 
-    /* Sin dos constantes, se conserva la operacion */
+    /* Sin dos constantes, se conserva la operación */
     if (!constante_x || !constante_y || op[1] != '\0') {
         conservar(dst, cap, res, op, a, b);
         return;
     }
 
-    /* Evaluar la operacion durante la compilacion */
+    /* Evaluar la operación durante la compilación */
     switch (op[0]) {
         case '+':
             valor = (long long)x + y;
@@ -183,6 +197,7 @@ void plegar(char *dst, int cap, const char *res,
 
     snprintf(dst, (size_t)cap, "%s = %lld", res, valor);
 }
+
 ```
 
 ---
@@ -202,7 +217,7 @@ Caso                               esperado:              obtenido:             
 [ 6] 10 / 0 (no plegar)                 esperado: _t0 = 10 / 0 obtenido: _t0 = 10 / 0 OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion28.md
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
@@ -212,9 +227,7 @@ TODO EN VERDE.
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
-Al revisar el código generado por la IA, observé que el harness solamente comprueba seis casos principales y no evalúa todas las situaciones posibles. Por ejemplo, no prueba directamente las identidades de multiplicación por uno y por cero, ni los casos de desbordamiento de enteros.
-También identifiqué que la función strtol permite espacios en blanco al inicio de una cadena, por lo que sería necesario agregar una validación adicional para aceptar únicamente números enteros completos sin espacios ni caracteres adicionales.
-Para prevenir errores importantes, el código contempla la división entre cero, el desbordamiento de operaciones y conserva la instrucción original cuando no puede realizar el plegado. Las seis pruebas del harness se ejecutaron correctamente en ambas versiones.
+Al revisar el código de la IA identifiqué que era importante considerar los casos en los que una operación pudiera provocar un desbordamiento de enteros, así como una división entre cero. También se debía comprobar que los operandos fueran números enteros completos y no solamente una parte de una cadena. Para solucionar estos problemas se utilizó la función strtol() para convertir y validar los operandos, se comprobó el rango permitido mediante INT_MIN e INT_MAX y se agregó una condición para evitar realizar divisiones entre cero. También se contempló el caso especial de dividir el entero mínimo entre -1. Con estas validaciones se logró conservar la operación original cuando no era seguro realizar el plegado.
 
----Jose Alfredo Nahuat Canul Unidad: Ignacio Zaragosa
+--- Jose Alfredo Nahuat Canul Unidad: Ignacio Zaragosa
 **Firma digital:** [Usuario de GitHub]
