@@ -172,7 +172,7 @@ Caso                               esperado:              obtenido:             
 [ 6] registro NULL                 esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion12.md
+TODO EN VERDE. 
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
