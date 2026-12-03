@@ -209,7 +209,7 @@ Caso                               esperado:              obtenido:             
 [ 6] struct sin campos                  esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
