@@ -144,26 +144,23 @@ int generar_tac(const Nodo *raiz, char lineas[][64], int max) {
 ### Salida del harness
 ```text
 === AUDITORIA SESION 22 - Traductor de AST a TAC con precedencia ===
-
-[ 1] a + b * c
-     obtenido: _t0 = b * c  OK
-
+Caso                               esperado:              obtenido:              resultado
+[ 1] a + b * c                          esperado: _t0 = b * c  obtenido: _t0 = b * c  OK
 [ 2] a + b * c (2a linea)
+     esperado: _t1 = a + _t0
      obtenido: _t1 = a + _t0
      -> OK
-
 [ 3] (a + b) * c
+     esperado: _t1 = _t0 * c
      obtenido: _t1 = _t0 * c
      -> OK
-
 [ 4] x * (y - z) + w
+     esperado: _t2 = _t1 + w
      obtenido: _t2 = _t1 + w
      -> OK
-
-[ 5] hoja sin operaciones
-     obtenido: 0  OK
-
+[ 5] hoja sin operaciones               esperado: 0            obtenido: 0            OK
 [ 6] (a + b) * (c - d)
+     esperado: _t2 = _t0 * _t1
      obtenido: _t2 = _t0 * _t1
      -> OK
 
