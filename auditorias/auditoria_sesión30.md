@@ -427,7 +427,7 @@ Caso                               esperado:              obtenido:             
 [ 6] x + 0 (identidad)                  esperado: x            obtenido: x            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
