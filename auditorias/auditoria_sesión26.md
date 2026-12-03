@@ -183,7 +183,7 @@ Caso                               esperado:              obtenido:             
 [ 6] RETURN con valor                   esperado: RETURN _t0   obtenido: RETURN _t0   OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
