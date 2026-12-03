@@ -119,6 +119,7 @@ Ambito *pop_ambito(Ambito *actual) {
 ```text
 ```text
 === AUDITORIA SESION 15 - Push y pop de ambitos ===
+Caso                               esperado:              obtenido:              resultado
 [ 1] nombre del ambito nuevo            esperado: if           obtenido: if           OK
 [ 2] profundidad con dos push           esperado: 3            obtenido: 3            OK
 [ 3] pop devuelve el padre              esperado: 1            obtenido: 1            OK
