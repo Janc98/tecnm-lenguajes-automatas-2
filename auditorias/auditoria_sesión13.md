@@ -156,14 +156,14 @@ const char *buscar(const Ambito *ambito, const char *nombre) {
 
 ### Salida del harness
 ```text
-=== AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
+=== AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] declarar(&g, "x")                  esperado: 1            obtenido: 1            OK
-[ 2] buscar en el mismo ambito          esperado: global       obtenido: global       OK
-[ 3] buscar subiendo al padre           esperado: global       obtenido: global       OK
-[ 4] shadowing en el hijo               esperado: bloque       obtenido: bloque       OK
-[ 5] tres niveles hasta la raiz         esperado: raiz         obtenido: raiz         OK
-[ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
+[ 1] ancho_de_tipo("int")               esperado: 4            obtenido: 4            OK
+[ 2] ancho_de_tipo("double")            esperado: 8            obtenido: 8            OK
+[ 3] int en cursor 0                    esperado: 4            obtenido: 4            OK
+[ 4] char e int: offset de b            esperado: 4            obtenido: 4            OK
+[ 5] double desde cursor 4              esperado: 8            obtenido: 8            OK
+[ 6] registro NULL                      esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE.
