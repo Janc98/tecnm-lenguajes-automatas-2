@@ -128,12 +128,12 @@ const char *registro_de_trabajo(int indice)
 ```text
 === AUDITORIA SESION 32 - Asignador directo de temporales a registros ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] slot_temporal("t0")            esperado: -8           obtenido: -8           OK
-[ 2] slot_temporal("t7")            esperado: -64          obtenido: -64          OK
-[ 3] slot_temporal("x")             esperado: 0            obtenido: 0            OK
-[ 4] registro_de_trabajo(0)         esperado: %rax         obtenido: %rax         OK
-[ 5] registro_de_trabajo(3)         esperado: %r11         obtenido: %r11         OK
-[ 6] registro_de_trabajo(4)         esperado: ninguno      obtenido: ninguno      OK
+[ 1] slot_temporal("t0")                esperado: -8           obtenido: -8           OK
+[ 2] slot_temporal("t7")                esperado: -64          obtenido: -64          OK
+[ 3] slot_temporal("x")                 esperado: 0            obtenido: 0            OK
+[ 4] registro_de_trabajo(0)             esperado: %rax         obtenido: %rax         OK
+[ 5] registro_de_trabajo(3)             esperado: %r11         obtenido: %r11         OK
+[ 6] registro_de_trabajo(4)             esperado: ninguno      obtenido: ninguno      OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE.
