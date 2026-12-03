@@ -134,15 +134,15 @@ int indice_en_rango(int indice, int elementos) {
 ```text
 === AUDITORIA SESION 18 - Tamano de arreglo y limites ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] int[10]                       esperado: 40           obtenido: 40           OK
-[ 2] double[3]                     esperado: 24           obtenido: 24           OK
-[ 3] int[-4]                       esperado: -1           obtenido: -1           OK
-[ 4] indice 0 de 5                 esperado: 1            obtenido: 1            OK
-[ 5] indice 5 de 5                 esperado: 0            obtenido: 0            OK
-[ 6] indice negativo               esperado: 0            obtenido: 0            OK
+[ 1] int[10]                            esperado: 40           obtenido: 40           OK
+[ 2] double[3]                          esperado: 24           obtenido: 24           OK
+[ 3] int[-4]                            esperado: -1           obtenido: -1           OK
+[ 4] indice 0 de 5                      esperado: 1            obtenido: 1            OK
+[ 5] indice 5 de 5                      esperado: 0            obtenido: 0            OK
+[ 6] indice negativo                    esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE.
+TODO EN VERDE. 
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
