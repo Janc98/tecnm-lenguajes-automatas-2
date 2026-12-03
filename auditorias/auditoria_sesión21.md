@@ -118,8 +118,9 @@ void emitir_cuadruplo(char *dst, int cap,
 ### Salida del harness
 ```text
 === AUDITORIA SESION 21 - Cuadruplos y temporales unicos ===
-[ 1] nuevo_temporal(_t0)       esperado: _t0 obtenido: _t0 OK
-[ 2] nuevo_temporal(_t7)       esperado: _t7 obtenido: _t7 OK
+Caso                               esperado:              obtenido:              resultado
+[ 1] nuevo_temporal(_t0)                esperado: _t0          obtenido: _t0          OK
+[ 2] nuevo_temporal(_t7)                esperado: _t7          obtenido: _t7          OK
 [ 3] cuadruplo de a + b
      esperado: (+, a, b, _t0)
      obtenido: (+, a, b, _t0)
@@ -128,17 +129,14 @@ void emitir_cuadruplo(char *dst, int cap,
      esperado: (*, _t0, c, _t1)
      obtenido: (*, _t0, c, _t1)
      -> OK
-[ 5] asignacion simple
-     esperado: (=, a, _, x)
-     obtenido: (=, a, _, x)
-     -> OK
+[ 5] asignacion simple                  esperado: (=, a, _, x) obtenido: (=, a, _, x) OK
 [ 6] goto sin operandos
      esperado: (goto, L1, _, _)
      obtenido: (goto, L1, _, _)
      -> OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE.
+TODO EN VERDE
 ```
 
 ### Reporte Crítico
