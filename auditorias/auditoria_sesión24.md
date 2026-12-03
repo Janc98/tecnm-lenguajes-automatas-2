@@ -116,8 +116,7 @@ Caso                               esperado:              obtenido:             
      esperado: IFFALSE b GOTO L9
      obtenido: IFFALSE b GOTO L9
      -> OK
-[ 3] a && b (dos saltos)
-     esperado: 2            obtenido: 2            OK
+[ 3] a && b (dos saltos)                esperado: 2            obtenido: 2            OK
 [ 4] a || b (primer salto)
      esperado: IFTRUE a GOTO L9
      obtenido: IFTRUE a GOTO L9
