@@ -73,8 +73,8 @@ gcc -std=c11 -Wall -Wextra -Werror]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion27.h"
-#include <stdio.h>
-#include <string.h>
+#include 
+#include 
 
 int emitir_acceso(
     char lineas[][64],
@@ -187,7 +187,7 @@ Caso                               esperado:              obtenido:             
 [ 6] base NULL (sin acceso)             esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE.
+TODO EN VERDE. 
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
