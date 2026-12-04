@@ -78,11 +78,10 @@ las funciones implementadas.]
 /*
  * ia_sesion20_c.c
  * Fase 2: El Cientifico
- * Resolucion de nombres y visibilidad.
  */
 
 #include "api_sesion20.h"
-#include <string.h>
+#include 
 
 /* Comprueba si un ambito contiene determinado nombre */
 static int buscar_simbolo(const Ambito *a, const char *nombre) {
@@ -172,6 +171,7 @@ int contar_visibles(const Ambito *actual) {
 
     return contador;
 }
+
 ```
 
 ---
@@ -191,7 +191,7 @@ Caso                               esperado:              obtenido:             
 [ 6] ambito NULL                        esperado: -2           obtenido: -2           OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
