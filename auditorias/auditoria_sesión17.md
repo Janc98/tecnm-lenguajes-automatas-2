@@ -94,7 +94,7 @@ gcc -std=c11 -Wall -Wextra -Werror]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion17.h"
-#include <string.h>
+#include 
 
 int obtener_tamano(const char *tipo) {
 
@@ -162,6 +162,7 @@ int diagnosticar_retorno(const char *tipo_funcion,
 
     return 0;
 }
+
 ```
 
 ---
