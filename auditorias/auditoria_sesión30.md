@@ -82,9 +82,7 @@ de la implementación.]
 
 ## 3. Código Devuelto por el Modelo
 ```c
-
 #include "api_sesion30.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
