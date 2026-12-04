@@ -85,22 +85,18 @@ de las funciones implementadas.]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion31.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
-#include <errno.h>
-#include <string.h>
+#include 
+#include 
+#include 
+#include 
+#include 
 
 const char *mnemonico(char op) {
     switch (op) {
-        case '+':
-            return "addq";
-        case '-':
-            return "subq";
-        case '*':
-            return "imulq";
-        default:
-            return "nop";
+        case '+': return "addq";
+        case '-': return "subq";
+        case '*': return "imulq";
+        default:  return "nop";
     }
 }
 
@@ -170,15 +166,12 @@ long ejecutar_tac(const char *tac) {
         case '+':
             resultado = (unsigned long)a + (unsigned long)b;
             break;
-
         case '-':
             resultado = (unsigned long)a - (unsigned long)b;
             break;
-
         case '*':
             resultado = (unsigned long)a * (unsigned long)b;
             break;
-
         default:
             return 0;
     }
@@ -187,6 +180,7 @@ long ejecutar_tac(const char *tac) {
 
     return valor;
 }
+
 ```
 
 ---
