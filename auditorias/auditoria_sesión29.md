@@ -65,8 +65,8 @@ Incluye funciones auxiliares si son necesarias.]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion29.h"
-#include <string.h>
-#include <ctype.h>
+#include 
+#include 
 
 static int es_etiqueta(const char *linea) {
     int longitud = (int)strlen(linea);
@@ -84,17 +84,13 @@ static int es_salto(const char *linea) {
         linea++;
     }
 
-    size_t longitud = strlen(linea);
-
-    if (longitud >= 4 &&
-        strncmp(linea, "GOTO", 4) == 0 &&
+    if (strncmp(linea, "GOTO", 4) == 0 &&
         (linea[4] == '\0' ||
          isspace((unsigned char)linea[4]))) {
         return 1;
     }
 
-    if (longitud >= 6 &&
-        strncmp(linea, "RETURN", 6) == 0 &&
+    if (strncmp(linea, "RETURN", 6) == 0 &&
         (linea[6] == '\0' ||
          isspace((unsigned char)linea[6]))) {
         return 1;
@@ -129,6 +125,7 @@ int eliminar_muerto(char lineas[][64], int n) {
 
     return escritura;
 }
+
 ```
 
 ---
@@ -148,7 +145,7 @@ Caso                               esperado:              obtenido:             
 [ 6] lista vacia                        esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
