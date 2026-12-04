@@ -2,15 +2,16 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Manejo de Ámbitos (Scope Global/Local)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** Jose Alfredo Nahuat Canul  
-**Matrícula:** 24531399  
+**Estudiante:** Jose Alfredo Nahuat Canul 
+**Matrícula:** 24531399
 **Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)  
 
 ---
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Pila de tablas de símbolos (Stack Scopes)  
-*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar el ejercicio manualmente, una de las principales dificultades fue comprender cómo recorrer los ámbitos enlazados para encontrar una variable. También tuve que considerar que los nombres solamente deben registrarse en el ámbito actual y que pueden repetirse en diferentes niveles. Otra dificultad fue controlar el límite máximo de ocho identificadores por ámbito y evitar declaraciones duplicadas. Para resolverlo utilicé ciclos y condiciones que permiten revisar los nombres registrados y subir al ámbito padre cuando no se encuentra el identificador.*
+*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar la implementación manual identifiqué que uno de los principales problemas es mantener correctamente los ámbitos relacionados mediante apuntadores, ya que cada ámbito debe conocer a su ámbito padre para poder realizar una búsqueda jerárquica. También tuve dificultad para controlar el espacio disponible en el arreglo de nombres, porque cada ámbito solamente puede almacenar un máximo de 8 identificadores.
+Otro problema fue comprender cómo funciona el ocultamiento de variables (Shadowing), debido a que una variable puede tener el mismo nombre en diferentes ámbitos. Para resolverlo, fue necesario que la función declarar() solamente revisara el ámbito actual, mientras que la función buscar() recorriera desde el ámbito más interno hasta llegar a la raíz.*
 > 
 
 ---
@@ -27,63 +28,56 @@
 
 ### 2.2 Prompt Estructurado
 ```text
-[CONTEXTO:
-Estoy desarrollando una práctica de la materia Lenguajes
-y Autómatas II en lenguaje C99. Necesito implementar
-el manejo de ámbitos globales y locales mediante una
-estructura de ámbitos enlazados.
+[Actúa como un ingeniero de software especializado en sistemas
+y compiladores.
+
+CONTEXTO:
+Trabaja en lenguaje C99 utilizando GCC y únicamente bibliotecas
+estándar. La implementación debe utilizar la estructura Ambito
+definida en api_sesion13.h.
 
 ROL:
-Actúa como un ingeniero de software especializado en
-programación de compiladores y estructuras de datos.
+Compórtate como un desarrollador experto en estructuras de datos,
+tablas de símbolos y manejo de ámbitos en compiladores.
 
 ESPECIFICACIÓN:
 Implementa las funciones declarar() y buscar() respetando
-exactamente las firmas del archivo api_sesion13.h.
+exactamente las siguientes firmas:
 
-La estructura Ambito contiene:
-- nombre: nombre del ámbito.
-- nombres: arreglo de identificadores.
-- total: cantidad de identificadores registrados.
-- padre: apuntador al ámbito superior.
+int declarar(Ambito *ambito, const char *nombre);
+const char *buscar(const Ambito *ambito, const char *nombre);
 
 La función declarar() debe:
-1. Validar los datos recibidos.
-2. Insertar nombres únicamente en el ámbito actual.
-3. Evitar nombres duplicados dentro del mismo ámbito.
-4. Permitir el mismo identificador en otros ámbitos.
-5. Devolver 1 cuando inserta correctamente.
-6. Devolver 0 cuando el nombre ya existe.
-7. Devolver -1 cuando recibe datos inválidos o el
-   ámbito está lleno.
+1. Validar que el ámbito y el nombre no sean NULL.
+2. Rechazar nombres vacíos.
+3. Verificar que el ámbito no esté lleno.
+4. Evitar identificadores duplicados dentro del mismo ámbito.
+5. Permitir el mismo identificador en ámbitos diferentes.
+6. Guardar el nombre y actualizar el contador.
+7. Retornar 1 si se declara correctamente, 0 si ya existe
+   y -1 si ocurre un error.
 
 La función buscar() debe:
-1. Buscar primero en el ámbito actual.
-2. Continuar buscando en los ámbitos padre.
-3. Respetar el ocultamiento de variables (Shadowing).
-4. Devolver el nombre del ámbito donde se encuentra
-   el identificador.
-5. Devolver NULL cuando el nombre no existe.
+1. Validar los parámetros recibidos.
+2. Buscar el identificador en el ámbito actual.
+3. Si no existe, continuar buscando en el ámbito padre.
+4. Respetar el ocultamiento de variables (Shadowing).
+5. Retornar el nombre del ámbito donde se encontró.
+6. Retornar NULL si el identificador no existe.
 
-RESTRICCIONES:
-- Utilizar C99.
-- Incluir api_sesion13.h y string.h.
-- No modificar las firmas originales.
-- No incluir la función main().
-- Evitar advertencias con -Wall -Wextra -Werror.
-- No utilizar bibliotecas externas.
-- Mantener el código modular.
-
-OUTPUT:
-Entregar el código completo de ambas funciones,
-comentado y organizado, junto con su análisis de
-complejidad temporal y espacial.]
+SALIDA:
+Entrega únicamente código modular en C, sin main(),
+compatible con -std=c11 -Wall -Wextra -Werror.
+Incluye un análisis de complejidad temporal de las funciones.
+No modifiques las estructuras ni las firmas establecidas
+en api_sesion13.h.]
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
+
 /*
  * ia_sesion13_c.c
  * Fase 2: El Cientifico
@@ -93,13 +87,13 @@ complejidad temporal y espacial.]
 #include "api_sesion13.h"
 #include <string.h>
 
-int declarar(Ambito *ambito, const char *nombre) {
-
-    if (!ambito || !nombre || !*nombre) {
+int declarar(Ambito *ambito, const char *nombre)
+{
+    if (ambito == NULL || nombre == NULL || nombre[0] == '\0') {
         return -1;
     }
 
-    if (ambito->total >= AMBITO_MAX || ambito->total < 0) {
+    if (ambito->total < 0 || ambito->total >= AMBITO_MAX) {
         return -1;
     }
 
@@ -107,7 +101,8 @@ int declarar(Ambito *ambito, const char *nombre) {
 
     while (posicion < ambito->total) {
 
-        if (strcmp(ambito->nombres[posicion], nombre) == 0) {
+        if (ambito->nombres[posicion] != NULL &&
+            strcmp(ambito->nombres[posicion], nombre) == 0) {
             return 0;
         }
 
@@ -115,27 +110,28 @@ int declarar(Ambito *ambito, const char *nombre) {
     }
 
     ambito->nombres[posicion] = nombre;
-    ambito->total += 1;
+    ambito->total++;
 
     return 1;
 }
 
-const char *buscar(const Ambito *ambito, const char *nombre) {
-
-    if (ambito == NULL || nombre == NULL || *nombre == '\0') {
+const char *buscar(const Ambito *ambito, const char *nombre)
+{
+    if (ambito == NULL || nombre == NULL || nombre[0] == '\0') {
         return NULL;
     }
 
     const Ambito *actual = ambito;
 
-    while (actual) {
+    while (actual != NULL) {
 
         int posicion = 0;
 
         while (posicion < actual->total &&
                posicion < AMBITO_MAX) {
 
-            if (strcmp(actual->nombres[posicion], nombre) == 0) {
+            if (actual->nombres[posicion] != NULL &&
+                strcmp(actual->nombres[posicion], nombre) == 0) {
                 return actual->nombre;
             }
 
@@ -147,6 +143,7 @@ const char *buscar(const Ambito *ambito, const char *nombre) {
 
     return NULL;
 }
+
 ```
 
 ---
@@ -156,14 +153,14 @@ const char *buscar(const Ambito *ambito, const char *nombre) {
 
 ### Salida del harness
 ```text
-=== AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
+=== AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] ancho_de_tipo("int")               esperado: 4            obtenido: 4            OK
-[ 2] ancho_de_tipo("double")            esperado: 8            obtenido: 8            OK
-[ 3] int en cursor 0                    esperado: 4            obtenido: 4            OK
-[ 4] char e int: offset de b            esperado: 4            obtenido: 4            OK
-[ 5] double desde cursor 4              esperado: 8            obtenido: 8            OK
-[ 6] registro NULL                      esperado: -1           obtenido: -1           OK
+[ 1] declarar(&g, "x")                  esperado: 1            obtenido: 1            OK
+[ 2] buscar en el mismo ambito          esperado: global       obtenido: global       OK
+[ 3] buscar subiendo al padre           esperado: global       obtenido: global       OK
+[ 4] shadowing en el hijo               esperado: bloque       obtenido: bloque       OK
+[ 5] tres niveles hasta la raiz         esperado: raiz         obtenido: raiz         OK
+[ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE.
@@ -176,7 +173,10 @@ TODO EN VERDE.
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
-Al revisar el código generado por la inteligencia artificial, identifiqué que no se contempló completamente el caso de encontrar un apuntador NULL dentro del arreglo de identificadores. La función utiliza strcmp() para comparar los nombres, por lo que si una posición contiene NULL podría provocar un error durante la ejecución. Para prevenir esta situación, se puede agregar una condición que verifique que el apuntador no sea NULL antes de realizar la comparación. Aunque las seis pruebas proporcionadas por el docente fueron superadas, esta revisión permitió identificar una situación adicional que no estaba contemplada en el harness.
+Al revisar el código generado por la IA identifiqué que no se contemplaba explícitamente el caso de encontrar una posición nula dentro del arreglo de nombres de un ámbito. Si se intentaba comparar ese elemento utilizando strcmp() directamente, podía producirse un error de ejecución.
+Para solucionar este problema agregué una validación que comprueba que el elemento no sea NULL antes de realizar la comparación. También verifiqué que el contador de elementos no fuera negativo ni superara la capacidad máxima permitida de 8 identificadores.
+Después de realizar estas comprobaciones y compilar nuevamente el programa, ejecuté el harness con las opciones -std=c11 -Wall -Wextra -Werror. Los seis casos de prueba se ejecutaron correctamente y se obtuvo el resultado de 6/6 pruebas superadas.
+Esta práctica me permitió comprender que los ámbitos locales y globales se pueden organizar mediante estructuras enlazadas y que la búsqueda debe comenzar desde el ámbito actual para respetar el ocultamiento de variables.
 
---- Jose Alfredo Nahuat Canul Unidad: Ignacio Zaragosa
+--- Jose Alfredo Nahuat Canul Unidad: Ignacio Zaragoza 
 **Firma digital:** [Usuario de GitHub]
