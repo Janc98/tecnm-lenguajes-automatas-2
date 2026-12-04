@@ -10,7 +10,7 @@
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Detección de variables no declaradas  
-*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar la implementación manual, la principal dificultad fue controlar correctamente los nombres almacenados en la tabla de símbolos y evitar que una variable se declarara más de una vez. También tuve que considerar que la tabla tiene una capacidad máxima de 16 elementos, por lo que era necesario verificar que existiera espacio antes de insertar un nuevo nombre. Otro detalle importante fue utilizar correctamente strcmp() para comparar cadenas completas y no confundir nombres diferentes como "x" y "xy". Además, tuve que validar los valores NULL y los nombres vacíos para evitar errores durante la ejecución.*
+*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:AAl realizar el código manualmente identifiqué que el principal problema era controlar que una variable estuviera declarada antes de utilizarla. También tuve que evitar que se registrara dos veces el mismo nombre dentro de la tabla de símbolos. Otra dificultad fue realizar las comparaciones correctamente, ya que no se deben confundir nombres parecidos como "x" y "xy". Además, fue necesario validar los valores NULL, los nombres vacíos y el espacio disponible en la tabla para evitar errores de memoria.*
 > 
 
 ---
@@ -27,62 +27,68 @@
 
 ### 2.2 Prompt Estructurado
 ```text
-[CONTEXTO:
-Estoy desarrollando una tabla de símbolos en lenguaje C para la
-materia Lenguajes y Autómatas II. Necesito implementar el control
-de declaración previa de variables.
+[Contexto:
+Estoy trabajando en Lenguajes y Autómatas II, en la sesión 14,
+sobre declaración y uso de variables. Utilizo C99 y GCC.
 
-ROL:
-Actúa como un ingeniero de software especializado en lenguaje C,
-compiladores y análisis semántico.
+Rol:
+Actúa como un ingeniero de software especializado en
+programación de sistemas y desarrollo de compiladores.
 
-ESPECIFICACIÓN:
-Desarrolla las funciones declarar() y usar(), respetando exactamente
-las siguientes firmas:
+Especificación:
+Implementa las funciones declarar() y usar() en lenguaje C.
 
+Debes respetar las siguientes firmas:
 int declarar(Tabla *tabla, const char *nombre);
 int usar(const Tabla *tabla, const char *nombre);
 
-La función declarar() debe:
-- Devolver 1 si inserta correctamente un nombre.
-- Devolver 0 si el nombre ya existe.
-- Devolver -1 si recibe NULL, un nombre vacío o si la tabla está llena.
-- No permitir nombres duplicados.
-- No incrementar el total cuando existe una redeclaración.
+Requisitos:
+1. declarar() debe insertar un nombre si todavía no existe.
+2. Debe devolver 1 cuando la declaración sea exitosa.
+3. Debe devolver 0 cuando el nombre ya esté declarado.
+4. Debe devolver -1 cuando reciba NULL, un nombre vacío
+   o cuando la tabla esté llena.
+5. usar() debe devolver 1 si el nombre ya fue declarado.
+6. Debe devolver 0 si el nombre no existe.
+7. Utilizar strcmp() para comparar nombres completos.
+8. No confundir nombres como "x" y "xy".
+9. No permitir que se incremente el total al redeclarar.
+10. Respetar el límite TABLA_MAX.
+11. No modificar las estructuras ni las firmas del archivo
+    api_sesion14.h.
+12. No incluir una función main().
 
-La función usar() debe:
-- Devolver 1 si el nombre ya fue declarado.
-- Devolver 0 si el nombre no existe o los datos son inválidos.
-- Realizar comparaciones exactas utilizando strcmp().
-- No modificar el contenido de la tabla.
-
-La tabla tiene una capacidad máxima de 16 elementos.
-El código debe incluir api_sesion14.h y no debe contener main().
-
-SALIDA:
-Entrega el código completo para ia_sesion14_c.c, con comentarios
-explicativos, funciones modulares y compatible con:
-
-gcc -std=c11 -Wall -Wextra -Werror
-
-Explica brevemente la complejidad temporal de las funciones.]
+Output:
+Entrega únicamente código modular en C, con comentarios
+y una explicación breve de la complejidad temporal y espacial.
+El código debe compilar con:
+gcc -std=c11 -Wall -Wextra -Werror]
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
+/*
+ * ia_sesion14_c.c
+ * Fase 2: El Cientifico
+ * Declaracion previa y redeclaracion
+ */
+
 #include "api_sesion14.h"
 #include <string.h>
 
 /* Funcion auxiliar para buscar un nombre */
 static int buscar_nombre(const Tabla *tabla, const char *nombre) {
+
     int posicion = 0;
 
     while (posicion < tabla->total) {
+
         if (strcmp(tabla->nombres[posicion], nombre) == 0) {
             return posicion;
         }
+
         posicion++;
     }
 
@@ -152,8 +158,7 @@ TODO EN VERDE.
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
-La IA no incluyó en el harness una prueba específica para comprobar qué sucede cuando la tabla alcanza su capacidad máxima de 16 elementos. Aunque el código generado sí contiene una condición para verificar si la tabla está llena, fue necesario revisar esa parte de la implementación para asegurar que no se intentara insertar un elemento fuera de los límites establecidos.
-También identifiqué que faltaban pruebas específicas para comprobar el comportamiento cuando se reciben punteros NULL. Para atender estos casos, revisé las validaciones de entrada en ambas funciones y comprobé que declarar() devuelve -1 y usar() devuelve 0 cuando recibe datos inválidos. De esta manera, aunque las seis pruebas originales fueron superadas, reconocí que todavía existen casos adicionales que pueden utilizarse para fortalecer la auditoría.
+Al revisar el código generado por la IA identifiqué que no se contemplaba de manera explícita el caso de una tabla llena ni la validación de una tabla con valores NULL. Aunque el código sí incluye la validación de punteros y del límite TABLA_MAX, estos casos no aparecen directamente en las seis pruebas del harness. Por eso, es importante considerar pruebas adicionales para verificar que no se produzcan accesos fuera de los límites de memoria. También observé que la función utiliza strcmp() para comparar los nombres completos, evitando confundir variables con nombres similares. Finalmente, comprobé que el código cumpliera con las pruebas proporcionadas y obtuviera 6 de 6 resultados correctos.
 
 ---Jose Alfredo Nahuat Canul Unidad: Ignacio Zaragosa
 **Firma digital:** [Usuario de GitHub]
