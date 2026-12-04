@@ -68,11 +68,11 @@ Entrega el código completo y modular para ia_sesion21_c.c, incluyendo las cabec
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion21.h"
-#include <stdio.h>
-#include <stddef.h>
+#include 
 
 /* Devuelve "_" cuando el argumento es NULL */
 static const char *valor_seguro(const char *texto) {
+
     if (texto == NULL) {
         return "_";
     }
@@ -81,6 +81,7 @@ static const char *valor_seguro(const char *texto) {
 }
 
 void nuevo_temporal(char *dst, int cap, int *contador) {
+
     int numero;
 
     if (dst == NULL || contador == NULL || cap <= 0) {
@@ -88,7 +89,9 @@ void nuevo_temporal(char *dst, int cap, int *contador) {
     }
 
     numero = *contador;
+
     (void)snprintf(dst, (size_t)cap, "_t%d", numero);
+
     *contador = numero + 1;
 }
 
@@ -109,6 +112,7 @@ void emitir_cuadruplo(char *dst, int cap,
                    valor_seguro(a2),
                    valor_seguro(res));
 }
+
 ```
 ---
 
@@ -136,7 +140,7 @@ Caso                               esperado:              obtenido:             
      -> OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE
+TODO EN VERDE.
 ```
 
 ### Reporte Crítico
