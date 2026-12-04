@@ -62,15 +62,23 @@ y evitando advertencias con -Wall -Wextra -Werror.]
 
 ## 3. Código Devuelto por el Modelo
 ```c
+/*
+ * ia_sesion23_c.c
+ * Fase 2: El Cientifico
+ * Sesion 23 - Etiquetas y saltos incondicionales
+ */
+
 #include "api_sesion23.h"
-#include <stdio.h>
+#include 
 
 void nueva_etiqueta(char *dst, int cap, int *contador) {
+
     if (dst == NULL || contador == NULL || cap <= 0) {
         return;
     }
 
     int numero = *contador;
+
     *contador = numero + 1;
 
     (void)snprintf(dst, (size_t)cap, "L%d", numero);
@@ -78,6 +86,7 @@ void nueva_etiqueta(char *dst, int cap, int *contador) {
 
 void emitir_flujo(char *dst, int cap,
                   const char *etiqueta, int es_salto) {
+
     int resultado;
 
     if (dst == NULL || cap <= 0) {
@@ -96,6 +105,7 @@ void emitir_flujo(char *dst, int cap,
         (void)resultado;
     }
 }
+
 ```
 
 ---
