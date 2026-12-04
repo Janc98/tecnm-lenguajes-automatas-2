@@ -53,11 +53,12 @@ Requisitos:
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion24.h"
-#include <stdio.h>
+#include 
 
 int emitir_condicion(char lineas[][64], int max,
                      const char *a, const char *b,
-                     char op, const char *etiqueta) {
+                     char op, const char *etiqueta)
+{
     int total = 0;
     char *instruccion;
 
@@ -79,9 +80,11 @@ int emitir_condicion(char lineas[][64], int max,
             return 0;
     }
 
+    // Generar instrucciones para los operandos disponibles
     const char *operandos[2] = {a, b};
 
     for (int i = 0; i < 2 && i < max; i++) {
+
         if (operandos[i] == NULL) {
             break;
         }
@@ -97,6 +100,7 @@ int emitir_condicion(char lineas[][64], int max,
 
     return total;
 }
+
 ```
 
 ---
