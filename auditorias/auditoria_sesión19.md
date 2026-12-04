@@ -76,8 +76,8 @@ de complejidad temporal y espacial.]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion19.h"
-#include <stddef.h>
-#include <string.h>
+#include 
+#include 
 
 typedef struct {
     const char *nombre;
@@ -86,22 +86,22 @@ typedef struct {
 } TipoInfo;
 
 static const TipoInfo TABLA_TIPOS[] = {
-    { "char",      1, 1 },
-    { "int8_t",    1, 1 },
-    { "uint8_t",   1, 1 },
-    { "bool",      1, 1 },
-    { "short",     2, 2 },
-    { "int16_t",   2, 2 },
-    { "uint16_t",  2, 2 },
-    { "int",       4, 4 },
-    { "float",     4, 4 },
-    { "int32_t",   4, 4 },
-    { "uint32_t",  4, 4 },
-    { "double",    8, 8 },
-    { "long",      8, 8 },
-    { "long long", 8, 8 },
-    { "int64_t",   8, 8 },
-    { "uint64_t",  8, 8 }
+    { "char",     1, 1 },
+    { "int8_t",   1, 1 },
+    { "uint8_t",  1, 1 },
+    { "bool",     1, 1 },
+    { "short",    2, 2 },
+    { "int16_t",  2, 2 },
+    { "uint16_t", 2, 2 },
+    { "int",      4, 4 },
+    { "float",    4, 4 },
+    { "int32_t",  4, 4 },
+    { "uint32_t", 4, 4 },
+    { "double",   8, 8 },
+    { "long",     8, 8 },
+    { "long long",8, 8 },
+    { "int64_t",  8, 8 },
+    { "uint64_t", 8, 8 }
 };
 
 static const TipoInfo *buscar_tipo(const char *tipo) {
@@ -110,7 +110,6 @@ static const TipoInfo *buscar_tipo(const char *tipo) {
     }
 
     size_t n = sizeof(TABLA_TIPOS) / sizeof(TABLA_TIPOS[0]);
-
     for (size_t i = 0; i < n; i++) {
         if (strcmp(TABLA_TIPOS[i].nombre, tipo) == 0) {
             return &TABLA_TIPOS[i];
@@ -124,13 +123,10 @@ static int siguiente_multiplo(int actual, int alineacion) {
     if (alineacion <= 1) {
         return actual;
     }
-
     int resto = actual % alineacion;
-
     if (resto == 0) {
         return actual;
     }
-
     return actual + (alineacion - resto);
 }
 
@@ -143,7 +139,6 @@ int offset_campo(const Campo *campos, int total, const char *nombre) {
 
     for (int i = 0; i < total; i++) {
         const TipoInfo *info = buscar_tipo(campos[i].tipo);
-
         if (info == NULL || campos[i].nombre == NULL) {
             return -1;
         }
@@ -164,7 +159,6 @@ int tamano_struct(const Campo *campos, int total) {
     if (campos == NULL || total < 0) {
         return -1;
     }
-
     if (total == 0) {
         return 0;
     }
@@ -174,13 +168,11 @@ int tamano_struct(const Campo *campos, int total) {
 
     for (int i = 0; i < total; i++) {
         const TipoInfo *info = buscar_tipo(campos[i].tipo);
-
         if (info == NULL) {
             return -1;
         }
 
         int offset_real = siguiente_multiplo(cursor, info->alineacion);
-
         cursor = offset_real + info->tamano;
 
         if (info->alineacion > mayor_alineacion) {
