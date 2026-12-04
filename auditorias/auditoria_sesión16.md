@@ -28,13 +28,12 @@
 ### 2.2 Prompt Estructurado
 ```text
 [CONTEXTO:
-Estoy desarrollando la práctica de la sesión 16 de la materia
-Lenguajes y Autómatas II. El objetivo es crear un verificador
-de firmas de funciones en lenguaje C.
+Estoy trabajando en la Sesión 16 de Lenguajes y Autómatas II.
+Necesito implementar un verificador de firmas de funciones en C11.
 
 ROL:
-Actúa como un ingeniero de software especializado en C y
-desarrollo de compiladores.
+Actúa como un ingeniero de software especializado en compiladores
+y programación en lenguaje C.
 
 ESPECIFICACIÓN:
 Implementa la función:
@@ -42,40 +41,35 @@ Implementa la función:
 int verificar_llamada(const Funcion *catalogo, int total,
                       const char *nombre, int nargs);
 
-Debes respetar exactamente la estructura Funcion y la firma
-declarada en api_sesion16.h.
+La estructura Funcion contiene:
+const char *nombre;
+int aridad;
 
 La función debe cumplir las siguientes condiciones:
 
-1. Recorrer el catálogo completo de funciones.
-2. Buscar el nombre de manera exacta utilizando strcmp().
-3. Devolver 1 si el nombre existe y la aridad coincide.
-4. Devolver 0 si el nombre existe, pero la cantidad de
-   argumentos es diferente.
-5. Devolver -1 si el nombre no existe.
-6. Devolver -1 si el catálogo es NULL.
-7. Devolver -1 si el nombre es NULL.
-8. Devolver -1 si la cantidad de argumentos es negativa.
-9. Aceptar funciones con cero parámetros únicamente cuando
-   se reciben cero argumentos.
-10. Evitar accesos fuera de los límites del catálogo.
+1. Devolver -1 si el catálogo es NULL.
+2. Devolver -1 si el nombre es NULL.
+3. Devolver -1 si nargs es negativo.
+4. Recorrer el catálogo para buscar el nombre exacto.
+5. Devolver 1 si el nombre existe y la aridad coincide.
+6. Devolver 0 si el nombre existe pero la aridad es diferente.
+7. Devolver -1 si el nombre no está registrado.
+8. Aceptar funciones con cero parámetros únicamente cuando nargs
+   también sea cero.
+9. Utilizar strcmp() para comparar los nombres.
+10. No modificar la estructura ni utilizar memoria dinámica.
 
 OUTPUT:
-Entrega el código completo para ia_sesion16_c.c.
-No incluyas la función main().
-Incluye las bibliotecas necesarias y comentarios.
-El código debe compilar con:
-
-gcc -std=c11 -Wall -Wextra -Werror
-
-Utiliza una estructura diferente a una implementación
-manual sencilla, manteniendo el mismo resultado.]
+Devuelve únicamente el código fuente C11, sin main(),
+incluyendo api_sesion16.h y compatible con las opciones:
+-Wall -Wextra -Werror.]
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
+
 /*
  * ia_sesion16_c.c
  * Fase 2: El Cientifico
@@ -114,6 +108,7 @@ int verificar_llamada(const Funcion *catalogo, int total,
     /* No se encontro la funcion */
     return -1;
 }
+
 ```
 
 ---
