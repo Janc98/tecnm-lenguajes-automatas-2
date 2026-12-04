@@ -51,11 +51,12 @@ Entrega código C modular, sin main(), compatible con GCC y las opciones -std=c1
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion25.h"
-#include <stdio.h>
+#include 
 
 static void agregar(char lineas[][64], int max, int *n,
                     const char *formato, int etiqueta,
-                    const char *texto) {
+                    const char *texto)
+{
     if (*n >= max) {
         return;
     }
@@ -70,7 +71,8 @@ static void agregar(char lineas[][64], int max, int *n,
 }
 
 void emitir_while(char lineas[][64], int max, int *n,
-                  const char *cond, int *etiquetas) {
+                  const char *cond, int *etiquetas)
+{
     int primero = *etiquetas;
     int salida = primero + 1;
 
@@ -90,7 +92,8 @@ void emitir_while(char lineas[][64], int max, int *n,
 
 void emitir_for(char lineas[][64], int max, int *n,
                 const char *inicio, const char *cond,
-                const char *post, int *etiquetas) {
+                const char *post, int *etiquetas)
+{
     int primero = *etiquetas;
     int salida = primero + 1;
 
@@ -117,6 +120,8 @@ void emitir_for(char lineas[][64], int max, int *n,
     agregar(lineas, max, n, "GOTO L%d", primero, NULL);
     agregar(lineas, max, n, "L%d:", salida, NULL);
 }
+
+
 ```
 
 ---
