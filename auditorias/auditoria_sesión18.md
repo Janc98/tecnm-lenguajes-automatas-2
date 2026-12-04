@@ -82,7 +82,7 @@ funciones, listo para guardarse en ia_sesion18_c.c.]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion18.h"
-#include <string.h>
+#include 
 
 long bytes_arreglo(const char *tipo, int elementos) {
 
@@ -142,7 +142,7 @@ Caso                               esperado:              obtenido:             
 [ 6] indice negativo                    esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. 
+TODO EN VERDE.
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
