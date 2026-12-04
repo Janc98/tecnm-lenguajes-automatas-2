@@ -10,7 +10,7 @@
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Operaciones Push y Pop de ámbito  
-*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar la implementación manual, tuve que tener cuidado con la reserva y liberación de memoria dinámica. Uno de los principales puntos fue asegurar que el nuevo ámbito conservara correctamente el apuntador hacia su padre. También fue necesario comprobar que no se intentara eliminar el ámbito raíz, ya que este representa el inicio del programa. Utilicé malloc() para reservar memoria y free() para liberar únicamente el ámbito actual, evitando perder la referencia al padre.*
+*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:Al realizar el código manualmente, identifiqué que era necesario reservar memoria dinámicamente para crear cada nuevo ámbito utilizando malloc(). También tuve que asegurarme de que el nuevo ámbito conservara el enlace hacia su padre mediante el puntero padre. Una dificultad importante fue controlar la liberación de memoria con free(), porque solamente se debe liberar el ámbito actual y nunca la raíz. También fue necesario comprobar que los parámetros no fueran NULL para evitar errores durante la ejecución.*
 > 
 
 ---
@@ -28,64 +28,66 @@
 ### 2.2 Prompt Estructurado
 ```text
 [CONTEXTO:
-Estoy desarrollando una práctica de Lenguajes y Autómatas II
-en lenguaje C. Necesito implementar un sistema de ámbitos
-anidados utilizando una estructura llamada Ambito, que contiene
-un nombre y un apuntador hacia su ámbito padre.
+Estoy trabajando en la Sesión 15 de la materia Lenguajes y
+Autómatas II. Necesito implementar operaciones push y pop
+para administrar ámbitos anidados utilizando el lenguaje C11.
 
 ROL:
-Actúa como un ingeniero de software especializado en lenguaje C,
-estructuras de datos enlazadas y administración de memoria dinámica.
+Actúa como un ingeniero de software especializado en
+programación de sistemas y compiladores.
 
 ESPECIFICACIÓN:
 Implementa las siguientes funciones respetando exactamente
-las firmas establecidas en api_sesion15.h:
+las firmas declaradas en api_sesion15.h:
 
 Ambito *push_ambito(Ambito *actual, const char *nombre);
 Ambito *pop_ambito(Ambito *actual);
 
 La función push_ambito debe:
-1. Comprobar que actual y nombre no sean NULL.
-2. Reservar memoria para un nuevo ámbito.
-3. Guardar el nombre recibido.
-4. Enlazar el nuevo ámbito con su padre.
-5. Devolver NULL si ocurre algún error.
+- Validar que actual y nombre no sean NULL.
+- Reservar memoria dinámicamente para un nuevo ámbito.
+- Comprobar si la reserva de memoria fue exitosa.
+- Guardar el nombre recibido.
+- Enlazar el nuevo ámbito con su padre.
+- Devolver el nuevo ámbito o NULL si ocurre un error.
 
 La función pop_ambito debe:
-1. Comprobar que el ámbito actual no sea NULL.
-2. Evitar eliminar el ámbito raíz.
-3. Guardar el apuntador al padre antes de liberar memoria.
-4. Liberar únicamente el ámbito actual.
-5. Devolver el ámbito padre.
-
-El código debe ser compatible con C11 y compilar con:
--Wall -Wextra -Werror.
-
-No incluyas main() ni modifiques las firmas originales.
+- Validar que el ámbito actual no sea NULL.
+- Evitar eliminar la raíz cuando padre sea NULL.
+- Guardar el puntero al padre.
+- Liberar únicamente el ámbito actual.
+- Devolver el puntero al padre.
 
 OUTPUT:
-Entrega el código completo para ia_sesion15_c.c,
-incluyendo las bibliotecas necesarias y las dos funciones.
-Agrega un breve análisis de su funcionamiento y complejidad.]
+Devuelve únicamente el código C completo para
+ia_sesion15_c.c.
+Incluye api_sesion15.h y las bibliotecas necesarias.
+No agregues main().
+El código debe compilar con:
+gcc -std=c11 -Wall -Wextra -Werror]
 ```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
 ```c
+
 #include "api_sesion15.h"
 #include <stdlib.h>
 
-Ambito *push_ambito(Ambito *actual, const char *nombre) {
+Ambito *push_ambito(Ambito *actual, const char *nombre)
+{
     Ambito *nuevo;
 
-    if (actual == NULL || nombre == NULL) {
+    if (actual == NULL || nombre == NULL)
+    {
         return NULL;
     }
 
     nuevo = calloc(1, sizeof(Ambito));
 
-    if (nuevo == NULL) {
+    if (nuevo == NULL)
+    {
         return NULL;
     }
 
@@ -95,10 +97,12 @@ Ambito *push_ambito(Ambito *actual, const char *nombre) {
     return nuevo;
 }
 
-Ambito *pop_ambito(Ambito *actual) {
+Ambito *pop_ambito(Ambito *actual)
+{
     Ambito *anterior;
 
-    if (actual == NULL || actual->padre == NULL) {
+    if (actual == NULL || actual->padre == NULL)
+    {
         return NULL;
     }
 
@@ -108,6 +112,7 @@ Ambito *pop_ambito(Ambito *actual) {
 
     return anterior;
 }
+
 ```
 
 ---
@@ -116,7 +121,6 @@ Ambito *pop_ambito(Ambito *actual) {
 *Pruebas ejecutadas:* Aislamiento de variables fuera de bloque
 
 ### Salida del harness
-```text
 ```text
 === AUDITORIA SESION 15 - Push y pop de ambitos ===
 Caso                               esperado:              obtenido:              resultado
