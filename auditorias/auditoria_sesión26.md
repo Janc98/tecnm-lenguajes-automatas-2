@@ -67,7 +67,7 @@ gcc -std=c11 -Wall -Wextra -Werror]
 ## 3. Código Devuelto por el Modelo
 ```c
 #include "api_sesion26.h"
-#include <stdio.h>
+#include 
 
 static int agregar_linea(char lineas[][64], int max,
                          int *n, const char *texto)
@@ -149,7 +149,7 @@ void emitir_return(char *dst, int cap, const char *valor)
         return;
     }
 
-    if (valor != NULL) {
+    if (valor) {
         (void)snprintf(dst, (size_t)cap, "RETURN %s", valor);
     } else {
         (void)snprintf(dst, (size_t)cap, "RETURN");
