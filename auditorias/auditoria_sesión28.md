@@ -74,7 +74,6 @@ Explica brevemente la complejidad temporal y espacial.]
 
 ## 3. Código Devuelto por el Modelo
 ```c
-
 #include "api_sesion28.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -197,7 +196,6 @@ void plegar(char *dst, int cap, const char *res,
 
     snprintf(dst, (size_t)cap, "%s = %lld", res, valor);
 }
-
 ```
 
 ---
