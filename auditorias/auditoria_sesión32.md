@@ -136,7 +136,7 @@ Caso                               esperado:              obtenido:             
 [ 6] registro_de_trabajo(4)             esperado: ninguno      obtenido: ninguno      OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE.
+TODO EN VERDE. 
 ```
 
 * [ ] Caso base y límites superados sin *Crash*.
