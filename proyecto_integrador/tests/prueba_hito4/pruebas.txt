@@ -1,0 +1,13 @@
+EVIDENCIA: PRUEBAS AUTOMATIZADAS DEL HITO 4
+Proyecto: Lenguajito
+
+Comandos ejecutados:
+make test-hito4
+make test
+
+Resultados registrados:
+Hito 4: 16/16 pruebas superadas
+todos: 20/20 pruebas superadas
+
+Nota:
+Estos resultados corresponden a las pruebas automatizadas ejecutadas durante el desarrollo. No demuestran por sí solos que todas las instrucciones del lenguaje estén implementadas en el generador ni que el modo --run ejecute un ELF.

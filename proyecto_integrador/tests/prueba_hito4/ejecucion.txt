@@ -1,0 +1,17 @@
+EVIDENCIA: COMPILACION Y EJECUCION DEL ENSAMBLADOR
+Proyecto: Lenguajito
+Programa probado: tests/validos/01_suma.lj
+
+Comandos ejecutados:
+./lenguajito tests/validos/01_suma.lj --asm > suma.s
+gcc -no-pie suma.s -o suma
+./suma
+
+Salida registrada:
+7
+
+Resultado:
+El archivo suma.s se compiló con GCC y el ejecutable generado produjo el resultado esperado: 7.
+
+Alcance:
+Esta evidencia corresponde a la ejecución manual del programa de prueba. El modo --run del compilador todavía utiliza el intérprete; la integración automática del ensamblado y ejecución ELF quedó pendiente.

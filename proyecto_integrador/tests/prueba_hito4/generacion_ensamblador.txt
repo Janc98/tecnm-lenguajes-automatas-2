@@ -1,0 +1,39 @@
+EVIDENCIA: GENERACION DE ENSAMBLADOR
+Proyecto: Lenguajito
+Programa probado: tests/validos/01_suma.lj
+
+Comando ejecutado:
+./lenguajito tests/validos/01_suma.lj --asm
+
+Salida registrada:
+.section .rodata
+.LC0:
+    .string "%ld\n"
+.text
+.globl main
+.type main, @function
+main:
+    pushq %rbp
+    movq %rsp, %rbp
+    movq $1, %rax
+    pushq %rax
+    movq $2, %rax
+    pushq %rax
+    movq $3, %rax
+    movq %rax, %rcx
+    popq %rax
+    imulq %rcx, %rax
+    movq %rax, %rcx
+    popq %rax
+    addq %rcx, %rax
+    movq %rax, %rsi
+    leaq .LC0(%rip), %rdi
+    xorl %eax, %eax
+    call printf@PLT
+    movl $0, %eax
+    popq %rbp
+    ret
+.section .note.GNU-stack,"",@progbits
+
+Resultado:
+Se generó código ensamblador x86-64 con sintaxis AT&T para el programa de prueba.
